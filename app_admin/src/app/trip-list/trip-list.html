@@ -30,5 +30,6 @@
     <p><strong>Image:</strong> {{ trip.image }}</p>
     <p>{{ trip.description }}</p>
     <button (click)="editTrip(trip)">Edit</button>
+    <button (click)="deleteTrip(trip.code)">Delete</button>
   </div>
 </div>

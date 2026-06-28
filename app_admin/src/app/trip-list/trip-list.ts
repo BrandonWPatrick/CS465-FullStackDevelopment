@@ -22,8 +22,14 @@ export class TripList implements OnInit {
   }
 
   loadTrips(): void {
-    this.tripData.getTrips().subscribe((data) => {
-      this.trips = data;
+    this.tripData.getTrips().subscribe({
+      next: (data) => {
+        this.trips = data;
+      },
+      error: (err) => {
+        console.error('Error loading trips:', err);
+        this.message = 'Could not load trips.';
+      }
     });
   }
 
@@ -37,14 +43,38 @@ export class TripList implements OnInit {
       return;
     }
 
-    this.tripData.updateTrip(this.selectedTrip).subscribe((updatedTrip) => {
-      this.message = `${updatedTrip.name} updated successfully.`;
-      this.selectedTrip = null;
-      this.loadTrips();
+    this.tripData.updateTrip(this.selectedTrip).subscribe({
+      next: (updatedTrip) => {
+        this.message = `${updatedTrip.name} updated successfully.`;
+        this.selectedTrip = null;
+        this.loadTrips();
+      },
+      error: (err) => {
+        console.error('Error updating trip:', err);
+        this.message = 'Update failed. Make sure you are logged in.';
+      }
+    });
+  }
+
+  deleteTrip(code: string): void {
+    if (!confirm('Delete this trip?')) {
+      return;
+    }
+
+    this.tripData.deleteTrip(code).subscribe({
+      next: () => {
+        this.message = 'Trip deleted successfully.';
+        this.loadTrips();
+      },
+      error: (err) => {
+        console.error('Error deleting trip:', err);
+        this.message = 'Delete failed. Make sure you are logged in.';
+      }
     });
   }
 
   cancelEdit(): void {
     this.selectedTrip = null;
+    this.message = '';
   }
 }
