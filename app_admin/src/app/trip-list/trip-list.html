@@ -1,0 +1,35 @@
+<div class="container">
+  <h2>Trips</h2>
+
+  <p *ngIf="message">{{ message }}</p>
+
+  <div *ngIf="selectedTrip" class="card mb-3 p-3">
+    <h3>Edit Trip</h3>
+
+    <label>Code</label>
+    <input [(ngModel)]="selectedTrip.code" class="form-control" />
+
+    <label>Name</label>
+    <input [(ngModel)]="selectedTrip.name" class="form-control" />
+
+    <label>Image</label>
+    <input [(ngModel)]="selectedTrip.image" class="form-control" />
+
+    <label>Description</label>
+    <textarea [(ngModel)]="selectedTrip.description" class="form-control"></textarea>
+
+    <br />
+
+    <button (click)="saveTrip()">Update Trip</button>
+    <button (click)="cancelEdit()">Cancel</button>
+  </div>
+
+  <div *ngFor="let trip of trips" class="card mb-3 p-3">
+    <h3>{{ trip.name }}</h3>
+    <p><strong>Code:</strong> {{ trip.code }}</p>
+    <p><strong>Image:</strong> {{ trip.image }}</p>
+    <p>{{ trip.description }}</p>
+    <button (click)="editTrip(trip)">Edit</button>
+    <button (click)="deleteTrip(trip.code)">Delete</button>
+  </div>
+</div>
