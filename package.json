@@ -1,0 +1,23 @@
+{
+  "name": "cs465-fullstackdevelopment",
+  "version": "1.0.0",
+  "description": "CS465-FullStackDevelopment",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BrandonWPatrick/CS465-FullStackDevelopment.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/BrandonWPatrick/CS465-FullStackDevelopment/issues"
+  },
+  "homepage": "https://github.com/BrandonWPatrick/CS465-FullStackDevelopment#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
